@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #05080a;
+  color: #cdeff2;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #05080a; }
+::-webkit-scrollbar-thumb { background: #0e3b40; border-radius: 4px; }
+
+.hud-panel {
+  background: linear-gradient(180deg, rgba(8,20,24,0.92), rgba(4,10,12,0.96));
+  border: 1px solid rgba(45,220,255,0.25);
+  box-shadow: 0 0 24px rgba(0,220,255,0.05) inset;
+}
+
+.hud-border-glow {
+  box-shadow: 0 0 12px rgba(45, 220, 255, 0.35), 0 0 2px rgba(45,220,255,0.6) inset;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: .5; }
+  90% { opacity: .5; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+.scanline {
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { r: 4; opacity: 0.9; }
+  100% { r: 34; opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.blink { animation: blink 1s ease-in-out infinite; }
+
+@keyframes flash-red {
+  0%, 100% { fill-opacity: 0.15; }
+  50% { fill-opacity: 0.55; }
+}
+.flash-combat { animation: flash-red 0.4s ease-in-out infinite; }
